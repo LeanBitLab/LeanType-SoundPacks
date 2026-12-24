@@ -5,8 +5,9 @@ import re
 import sys
 from pathlib import Path
 
-MAX_AUDIO_FILE_BYTES = 500 * 1024
-MAX_PREVIEW_FILE_BYTES = 500 * 1024
+# the limits and types the app checks: a pack that passes here must install there
+MAX_FILE_BYTES = 500 * 1024
+MAX_ZIP_BYTES = 10 * 1024 * 1024
 MAX_ICON_FILE_BYTES = 200 * 1024
 MAX_TOTAL_UNPACKED_BYTES = 20 * 1024 * 1024
 MAX_FILES = 200
@@ -91,24 +92,43 @@ def read_manifest(pack_dir: Path) -> dict:
     return manifest
 
 
+def is_int(value) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def is_number(value) -> bool:
+    return is_int(value) or isinstance(value, float)
+
+
 def validate_manifest_fields(manifest: dict):
     schema_version = manifest.get("schemaVersion")
-    if schema_version != 1:
+    if not is_int(schema_version) or schema_version != 1:
         fail("Unsupported schemaVersion. Expected 1.")
 
     pack_id = manifest.get("id")
     if not isinstance(pack_id, str) or not pack_id:
         fail("id is required")
 
-    if not ID_PATTERN.match(pack_id):
-        fail("id may only contain letters, numbers, dots, dashes, and underscores")
+    if not ID_PATTERN.fullmatch(pack_id) or not pack_id.strip("."):
+        fail("id may only contain letters, numbers, dots, dashes, and underscores, and not only dots")
+
+    for field in ("summary", "author", "license", "preview", "icon"):
+        if not isinstance(manifest.get(field), (str, type(None))):
+            fail(f"{field} must be a string")
+
+    tags = manifest.get("tags", [])
+    if not isinstance(tags, list) or not all(isinstance(tag, str) for tag in tags):
+        fail("tags must be a list of strings")
+
+    if not is_int(manifest.get("minAppVersionCode", 1)):
+        fail("minAppVersionCode must be an integer")
 
     name = manifest.get("name")
     if not isinstance(name, str) or not name.strip():
         fail("name is required")
 
     version_code = manifest.get("versionCode")
-    if not isinstance(version_code, int) or version_code <= 0:
+    if not is_int(version_code) or version_code <= 0:
         fail("versionCode must be a positive integer")
 
     version_name = manifest.get("versionName")
@@ -116,7 +136,7 @@ def validate_manifest_fields(manifest: dict):
         fail("versionName is required")
 
     default_volume = manifest.get("defaultMasterVolume", 0.85)
-    if not isinstance(default_volume, (int, float)):
+    if not is_number(default_volume):
         fail("defaultMasterVolume must be a number")
 
     if default_volume < 0 or default_volume > 1:
@@ -141,11 +161,11 @@ def validate_manifest_fields(manifest: dict):
             fail(f"Too many variants for {event}. Maximum is {MAX_VARIANTS_PER_EVENT}.")
 
         mode = sound.get("mode", "single")
-        if mode not in {"single", "random", "cycle"}:
+        if mode not in ("single", "random", "cycle"):
             fail(f"Invalid mode for {event}: {mode}")
 
         volume = sound.get("volume", 1.0)
-        if not isinstance(volume, (int, float)):
+        if not is_number(volume):
             fail(f"Volume for {event} must be a number")
 
         if volume < 0 or volume > 1:
@@ -165,6 +185,8 @@ def validate_file_sizes(pack_dir: Path, manifest: dict):
             continue
         if path.name in {".DS_Store", "Thumbs.db"}:
             continue
+        if ".." in relative:
+            fail(f"Two dots in a row are not allowed in a name: {relative}")
         if path.name.startswith("."):
             fail(f"Hidden files are not allowed: {relative}")
 
@@ -175,15 +197,9 @@ def validate_file_sizes(pack_dir: Path, manifest: dict):
         check_file_type(path)
         size = path.stat().st_size
         total_size += size
-        suffix = path.suffix.lower()
 
-        if suffix in ALLOWED_AUDIO_EXTENSIONS:
-            if size > MAX_AUDIO_FILE_BYTES:
-                fail(f"Audio file too large: {relative}")
-
-        if relative == manifest.get("preview"):
-            if size > MAX_PREVIEW_FILE_BYTES:
-                fail("Preview file is too large")
+        if size > MAX_FILE_BYTES:
+            fail(f"File too large: {relative}")
 
         if relative == manifest.get("icon"):
             if size > MAX_ICON_FILE_BYTES:

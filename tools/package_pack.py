@@ -6,7 +6,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-from validate_pack import ValidationError, validate_dir
+from validate_pack import MAX_ZIP_BYTES, ValidationError, fail, validate_dir
 
 
 def sha256_file(path: Path) -> str:
@@ -50,6 +50,10 @@ def package_pack(
                 continue
             relative = path.relative_to(src_dir).as_posix()
             zip_file.write(path, relative)
+
+    if out_zip.stat().st_size > MAX_ZIP_BYTES:
+        out_zip.unlink()
+        fail(f"Zip is too large. Maximum is {MAX_ZIP_BYTES // 1024 // 1024} MB.")
 
     checksum = sha256_file(out_zip)
     meta = {
