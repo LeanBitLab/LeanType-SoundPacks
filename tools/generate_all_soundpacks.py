@@ -2,16 +2,15 @@
 """
 LeanType Sound Pack Generator
 
-Generates 10 algorithmically synthesized LeanType sound packs, packages them
-into zip archives with pack.json, calculates SHA-256 checksums, and produces
-a root index.json for direct raw repository download.
+Generates the algorithmically synthesized LeanType sound packs
+into packs/. Recorded packs are left alone. Run it from the repository root.
+make_release.py builds the zips and the index.
 
 Requirements:
     pip install numpy scipy soundfile
 
 Usage:
-    python generate_all_soundpacks.py \
-        --base-url https://raw.githubusercontent.com/YOUR_USER/leantype-soundpacks/main/dist
+    python tools/generate_all_soundpacks.py [slug ...]
 
 Notes:
     - Output format is OGG/Vorbis when supported by libsndfile.
@@ -23,12 +22,10 @@ Notes:
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import shutil
 import sys
 import tempfile
-import zipfile
 import zlib
 from dataclasses import dataclass
 from pathlib import Path
@@ -45,7 +42,6 @@ MIN_DURATION = 0.025
 MAX_DURATION = 0.150
 
 MAX_AUDIO_FILE_BYTES = 500 * 1024
-MAX_PACK_ZIP_BYTES = 2 * 1024 * 1024
 
 
 # ----------------------------------------------------------------------------
@@ -3666,19 +3662,6 @@ def write_audio(path: Path, audio: np.ndarray, use_ogg: bool) -> None:
         )
 
 
-def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-
-    with path.open("rb") as f:
-        while True:
-            chunk = f.read(65536)
-            if not chunk:
-                break
-            h.update(chunk)
-
-    return h.hexdigest()
-
-
 def create_pack(
     spec: PackSpec,
     build_root: Path,
@@ -3764,17 +3747,7 @@ def create_pack(
         encoding="utf-8",
     )
 
-    return pack_dir, pack, preview_rel
-
-
-def zip_pack(pack_dir: Path, zip_path: Path) -> None:
-    zip_path.parent.mkdir(parents=True, exist_ok=True)
-
-    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
-        for path in sorted(pack_dir.rglob("*")):
-            if path.is_file():
-                arcname = path.relative_to(pack_dir).as_posix()
-                zf.write(path, arcname)
+    return pack_dir
 
 
 # ----------------------------------------------------------------------------
@@ -3787,24 +3760,15 @@ def main() -> int:
     )
 
     parser.add_argument(
-        "--out",
-        default="dist",
-        help="Output directory for zips and index.json",
+        "slugs",
+        nargs="*",
+        help="Packs to generate, for example: thock piano (default: all)",
     )
 
     parser.add_argument(
         "--build",
         default="build",
         help="Temporary build directory",
-    )
-
-    parser.add_argument(
-        "--base-url",
-        default="https://raw.githubusercontent.com/YOUR_USER/leantype-soundpacks/main/dist",
-        help=(
-            "Base raw URL where dist files will be hosted. "
-            "Example: https://raw.githubusercontent.com/user/repo/main/dist"
-        ),
     )
 
     parser.add_argument(
@@ -3822,78 +3786,38 @@ def main() -> int:
     args = parser.parse_args()
 
     build_root = Path(args.build)
-    dist_root = Path(args.out)
 
     if build_root.exists():
         shutil.rmtree(build_root)
 
-    if dist_root.exists():
-        shutil.rmtree(dist_root)
-
     build_root.mkdir(parents=True, exist_ok=True)
-    dist_root.mkdir(parents=True, exist_ok=True)
 
     use_ogg = not args.wav and supports_ogg_vorbis()
 
     if not use_ogg:
         print("OGG/Vorbis output unavailable. Falling back to WAV.")
 
-    index_packs: List[Dict] = []
-    previews_dir = dist_root / "previews"
-    previews_dir.mkdir(parents=True, exist_ok=True)
+    unknown = set(args.slugs) - {spec.slug for spec in PACKS}
+    if unknown:
+        parser.error(f"unknown packs: {', '.join(sorted(unknown))}")
 
     for spec in PACKS:
+        if args.slugs and spec.slug not in args.slugs:
+            continue
         print(f"Generating: {spec.name}")
 
-        pack_dir, pack, preview_rel = create_pack(spec, build_root, use_ogg)
-
-        zip_name = f"{spec.slug}.zip"
-        zip_path = dist_root / zip_name
-
-        zip_pack(pack_dir, zip_path)
-
-        zip_size = zip_path.stat().st_size
-        if zip_size > MAX_PACK_ZIP_BYTES:
-            raise RuntimeError(
-                f"Pack zip too large: {zip_path} ({zip_size} bytes > {MAX_PACK_ZIP_BYTES} bytes)"
-            )
-
-        preview_src = pack_dir / preview_rel
-        preview_dest = previews_dir / f"{spec.slug}_preview{preview_src.suffix}"
-        shutil.copy2(preview_src, preview_dest)
-
-        entry = {k: v for k, v in pack.items() if k != "sounds"}
-        entry["file"] = zip_name
-        entry["sha256"] = sha256_file(zip_path)
-        entry["sizeBytes"] = zip_size
-        entry["downloadUrl"] = f"{args.base_url.rstrip('/')}/{zip_name}"
-        entry["previewUrl"] = f"{args.base_url.rstrip('/')}/previews/{preview_dest.name}"
-
-        index_packs.append(entry)
+        pack_dir = create_pack(spec, build_root, use_ogg)
 
         packs_dir = Path("packs") / spec.slug
         if packs_dir.exists():
             shutil.rmtree(packs_dir)
         shutil.copytree(pack_dir, packs_dir)
 
-        print(f"  -> {zip_path} ({zip_size} bytes)")
-
-    index = {
-        "schemaVersion": 1,
-        "packs": index_packs,
-    }
-
-    index_path = dist_root / "index.json"
-    index_path.write_text(
-        json.dumps(index, indent=2, ensure_ascii=False),
-        encoding="utf-8",
-    )
+        print(f"  -> {packs_dir}")
 
     if not args.keep_build:
         shutil.rmtree(build_root)
 
-    shutil.copy2(index_path, Path("index.json"))
-    print(f"Done. Index written to: {index_path} and root index.json")
     return 0
 
 
