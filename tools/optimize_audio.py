@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Prepare recorded key sounds for a phone: python tools/optimize_audio.py packs/<name> [...]
+"""Prepare recorded key sounds for a phone: python tools/optimize_audio.py [--max-ms N] packs/<name> [...]
 
 Mixes to mono, cuts the quiet key travel before the hit and the silence at the
 end, converts to 48 kHz (what most phones play natively) and makes the pack as
-loud as the others. Run it once, on the original recordings: every run encodes
-the sound again. Needs: pip install numpy scipy soundfile
+loud as the others. Files in audio/ are replaced, .wav files become .ogg. Run it
+once, on a copy of the original recordings: every run encodes the sound again.
+--max-ms cuts longer sounds, for example to leave out the release of the key.
+Needs: pip install numpy scipy soundfile
 """
+import argparse
 import sys
 from math import gcd
 from pathlib import Path
@@ -22,12 +25,14 @@ def samples(ms: float) -> int:
     return int(RATE * ms / 1000)
 
 
-def trim(audio: np.ndarray) -> np.ndarray:
+def trim(audio: np.ndarray, max_ms: float | None) -> np.ndarray:
     level = np.abs(audio)
     # measured against the first 50 ms: the release of the key can be louder than the press
     press = level[:samples(50)].max()
     start = max(0, int(np.argmax(level > press * 0.2)) - samples(2))
     end = min(len(audio), int(np.nonzero(level > level.max() * 0.01)[0][-1]) + samples(5))
+    if max_ms:
+        end = min(end, start + samples(max_ms))
     audio = audio[start:end].copy()
     fade_in, fade_out = samples(1), samples(5)
     if start > 0:  # a recording that begins with the hit would lose it
@@ -37,22 +42,24 @@ def trim(audio: np.ndarray) -> np.ndarray:
 
 
 def main() -> int:
-    if len(sys.argv) < 2:
-        print(__doc__)
-        return 1
-    for pack in map(Path, sys.argv[1:]):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("packs", nargs="+", type=Path)
+    parser.add_argument("--max-ms", type=float)
+    args = parser.parse_args()
+    for pack in args.packs:
         sounds = {}
-        for path in sorted((pack / "audio").glob("*.ogg")):
+        for path in sorted(p for p in (pack / "audio").iterdir() if p.suffix in (".ogg", ".wav")):
             audio, rate = sf.read(path, always_2d=True)
             divisor = gcd(RATE, rate)
-            sounds[path] = trim(resample_poly(audio.mean(axis=1), RATE // divisor, rate // divisor))
+            sounds[path] = trim(resample_poly(audio.mean(axis=1), RATE // divisor, rate // divisor), args.max_ms)
         if not sounds:
-            print(f"{pack}: no .ogg files in audio/", file=sys.stderr)
+            print(f"{pack}: no .ogg or .wav files in audio/", file=sys.stderr)
             return 1
         # one gain for the whole pack keeps the natural differences between its sounds
         gain = PEAK / max(np.abs(audio).max() for audio in sounds.values())
         for path, audio in sounds.items():
-            sf.write(path, audio * gain, RATE, format="OGG", subtype="VORBIS")
+            path.unlink()
+            sf.write(path.with_suffix(".ogg"), audio * gain, RATE, format="OGG", subtype="VORBIS")
         print(f"{pack}: {len(sounds)} sounds, {20 * np.log10(gain):+.1f} dB")
     return 0
 

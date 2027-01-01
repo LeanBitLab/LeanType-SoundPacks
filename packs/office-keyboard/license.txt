@@ -1,0 +1,6 @@
+The sounds in this pack are recordings of a Cherry KC 1000 keyboard from
+"Keyboard Soundpack #1" by Unicae Games, trimmed and made louder for phones.
+
+Source: https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes
+License: CC0 1.0 Universal (public domain)
+         https://creativecommons.org/publicdomain/zero/1.0/
