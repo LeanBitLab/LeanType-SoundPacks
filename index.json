@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": 1,
+  "release": 2,
   "packs": [
     {
       "schemaVersion": 1,
@@ -22,7 +22,7 @@
       "file": "thock.zip",
       "sha256": "71c73abd524f5e487efc829ad284213c54065fdd4984c5baeeadf29be74c8f90",
       "sizeBytes": 37183,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/thock.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/thock.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/thock/audio/keypress_default_1.ogg"
     },
     {
@@ -45,7 +45,7 @@
       "file": "clicky.zip",
       "sha256": "c3bcd989f471181ef2476bdcd2af121169e1fc38177ef4b9c5f06ec23d34d403",
       "sizeBytes": 37748,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/clicky.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/clicky.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/clicky/audio/keypress_default_1.ogg"
     },
     {
@@ -67,7 +67,7 @@
       "file": "tactile.zip",
       "sha256": "8758f908051c5660829329e8bcb856d105f49a492b790382f82a969fa2490cfb",
       "sizeBytes": 37680,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/tactile.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/tactile.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/tactile/audio/keypress_default_1.ogg"
     },
     {
@@ -90,7 +90,7 @@
       "file": "mechanical.zip",
       "sha256": "c6d09a6b8176176f72388e2c44660b421e2ffd9a9440d8c598046c96556a7191",
       "sizeBytes": 39238,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/mechanical.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/mechanical.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/mechanical/audio/keypress_default_1.ogg"
     },
     {
@@ -113,7 +113,7 @@
       "file": "typewriter.zip",
       "sha256": "d5f3343f2578de1bd2f8631becdbac1e884dfd942c919fe2ac70366ac90589a9",
       "sizeBytes": 38266,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/typewriter.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/typewriter.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/typewriter/audio/keypress_default_1.ogg"
     },
     {
@@ -136,7 +136,7 @@
       "file": "creamy.zip",
       "sha256": "d156802ca2d88cde5115a30278ccdf9668f6025bf3bd81151346a486d90c4cd3",
       "sizeBytes": 35077,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/creamy.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/creamy.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/creamy/audio/keypress_default_1.ogg"
     },
     {
@@ -159,7 +159,7 @@
       "file": "chiptune.zip",
       "sha256": "9a32542398e53df2e7a46816409776c5f900aebc2d42b0b85cf5ca2a2cce32fd",
       "sizeBytes": 38855,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/chiptune.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/chiptune.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/chiptune/audio/keypress_default_1.ogg"
     },
     {
@@ -182,7 +182,7 @@
       "file": "glass.zip",
       "sha256": "5335b0ff42a227d4dbf300fef7c7ba99d1c1e394478db9b9812ae446b5d9c0d3",
       "sizeBytes": 36395,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/glass.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/glass.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/glass/audio/keypress_default_1.ogg"
     },
     {
@@ -205,7 +205,7 @@
       "file": "bubble.zip",
       "sha256": "ce5b033a5af07dbe776f571fbd761575235083f4769d32ce96130aa019572dc0",
       "sizeBytes": 35822,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/bubble.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/bubble.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/bubble/audio/keypress_default_1.ogg"
     },
     {
@@ -228,7 +228,7 @@
       "file": "woodblock.zip",
       "sha256": "a89a67737f00d43c924fbb60da9cbf4273feb0ccfc82d73f8cbfe86f22d1b36e",
       "sizeBytes": 37444,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/woodblock.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/woodblock.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/woodblock/audio/keypress_default_1.ogg"
     },
     {
@@ -251,7 +251,7 @@
       "file": "piano.zip",
       "sha256": "40bd4912793448a4ed83db5a0aa21089c3cf89e6ea39b6e189593b68d5807f1c",
       "sizeBytes": 37411,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/piano.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/piano.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/piano/audio/keypress_default_1.ogg"
     },
     {
@@ -274,7 +274,7 @@
       "file": "acoustic-pluck.zip",
       "sha256": "fdc55e67835d974dbdbff4712d81f9f80cdf890d5d00ae39c3092897c78879f2",
       "sizeBytes": 39124,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/acoustic-pluck.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/acoustic-pluck.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/acoustic-pluck/audio/keypress_default_1.ogg"
     },
     {
@@ -297,7 +297,7 @@
       "file": "folk-drum.zip",
       "sha256": "7b93524f888425b26ec5f9c27c36fe544d9999c16719339643c40c4b5233e3dd",
       "sizeBytes": 37276,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/folk-drum.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/folk-drum.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/folk-drum/audio/keypress_default_1.ogg"
     },
     {
@@ -320,7 +320,7 @@
       "file": "resonant-drum.zip",
       "sha256": "758a2433a53891b6e55fe8516bee4de054dd0b9ddde3f4e5dce8c5609ae80d98",
       "sizeBytes": 36967,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/resonant-drum.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/resonant-drum.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/resonant-drum/audio/keypress_default_1.ogg"
     },
     {
@@ -343,7 +343,7 @@
       "file": "kalimba.zip",
       "sha256": "08f51cfc1e56d47b739d3492a3959b360815d6b095d63676398a9a6abbeca2e3",
       "sizeBytes": 37661,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/kalimba.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/kalimba.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/kalimba/audio/keypress_default_1.ogg"
     },
     {
@@ -366,7 +366,7 @@
       "file": "pizzicato.zip",
       "sha256": "44a982baaa94bdd77bbeaad700f5a2a4529db6cea1873e2ac36176db6fd09ae0",
       "sizeBytes": 37983,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/pizzicato.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/pizzicato.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/pizzicato/audio/keypress_default_1.ogg"
     },
     {
@@ -390,7 +390,7 @@
       "file": "soft-pudding-synth.zip",
       "sha256": "dace5dac3e70c3499ac8614a659e98303cb6089d8a8ec1b690e8d6cb39ef1066",
       "sizeBytes": 21761,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/soft-pudding-synth.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/soft-pudding-synth.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/soft-pudding-synth/audio/keypress_default_1.ogg"
     },
     {
@@ -414,7 +414,7 @@
       "file": "muted-marshmallow.zip",
       "sha256": "80c17789a507b69c3a4a6cdd55781a5f161bda216204f8e9408cc9087c007942",
       "sizeBytes": 21626,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/muted-marshmallow.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/muted-marshmallow.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/muted-marshmallow/audio/keypress_default_1.ogg"
     },
     {
@@ -438,7 +438,7 @@
       "file": "felted-thock.zip",
       "sha256": "18098a4468733722769b65e9a8643274770629440efeed98e6a57104a40620e1",
       "sizeBytes": 22702,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/felted-thock.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/felted-thock.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/felted-thock/audio/keypress_default_1.ogg"
     },
     {
@@ -462,7 +462,7 @@
       "file": "membrane-squish.zip",
       "sha256": "751bcb9486267c09cdc51ef3651a0bed770306e53bab08067fa7a14acfec7330",
       "sizeBytes": 22266,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/membrane-squish.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/membrane-squish.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/membrane-squish/audio/keypress_default_1.ogg"
     },
     {
@@ -486,7 +486,7 @@
       "file": "cork-tap.zip",
       "sha256": "cf80be39194ceae350f0743e6c526330fea5b1e12dc2e04c7a9cc446cb8e70ce",
       "sizeBytes": 22444,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/cork-tap.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/cork-tap.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/cork-tap/audio/keypress_default_1.ogg"
     },
     {
@@ -510,7 +510,7 @@
       "file": "velvet-whisper.zip",
       "sha256": "b0ee8e0e4f2db728b62c68f1266f1d2600e58af3e64ce1d36d7652508bb86afb",
       "sizeBytes": 22628,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/velvet-whisper.zip",
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/velvet-whisper.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/velvet-whisper/audio/keypress_default_1.ogg"
     },
     {
@@ -518,8 +518,8 @@
       "id": "dev.leantype.sounds.nk-creams",
       "name": "NK Creams",
       "summary": "Smooth, creamy linear switch sound from NK Creams.",
-      "versionCode": 1,
-      "versionName": "1.0.0",
+      "versionCode": 2,
+      "versionName": "1.1.0",
       "author": "Monkeytype (ported to LeanType)",
       "license": "GPL-3.0",
       "minAppVersionCode": 1,
@@ -532,9 +532,9 @@
         "nk"
       ],
       "file": "nk-creams.zip",
-      "sha256": "3762ce9d93e07acb4004091652c6c456d6a41fd317ea24bfcfb0b12d0a26a8e5",
-      "sizeBytes": 88734,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/nk-creams.zip",
+      "sha256": "56840d9b29ab9549ae6bf8e7588bc6e7e24c5ad06307044b98bac65bbbaf675a",
+      "sizeBytes": 32783,
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/nk-creams.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/nk-creams/audio/keypress_default_1.ogg"
     },
     {
@@ -542,8 +542,8 @@
       "id": "dev.leantype.sounds.akko-lavenders",
       "name": "Akko Lavenders",
       "summary": "Light, satisfying linear switch sound from Akko Lavenders.",
-      "versionCode": 1,
-      "versionName": "1.0.0",
+      "versionCode": 2,
+      "versionName": "1.1.0",
       "author": "Monkeytype (ported to LeanType)",
       "license": "GPL-3.0",
       "minAppVersionCode": 1,
@@ -556,9 +556,9 @@
         "lavender"
       ],
       "file": "akko-lavenders.zip",
-      "sha256": "8d17a8b943243f55fb0bbf25794bc099acde092d326500b6e97df53c94d95b72",
-      "sizeBytes": 125966,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/akko-lavenders.zip",
+      "sha256": "751fa5658054d47286bd0168950f5179bee6f11c71e08c5025b1683ca2afedc0",
+      "sizeBytes": 54490,
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/akko-lavenders.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/akko-lavenders/audio/keypress_default_1.ogg"
     },
     {
@@ -566,8 +566,8 @@
       "id": "dev.leantype.sounds.cherrymx-black-abs",
       "name": "Cherry MX Black (ABS)",
       "summary": "Classic heavy linear Cherry MX Black switch on ABS keycaps.",
-      "versionCode": 1,
-      "versionName": "1.0.0",
+      "versionCode": 2,
+      "versionName": "1.1.0",
       "author": "Monkeytype (ported to LeanType)",
       "license": "GPL-3.0",
       "minAppVersionCode": 1,
@@ -581,9 +581,9 @@
         "abs"
       ],
       "file": "cherrymx-black-abs.zip",
-      "sha256": "cca1db6e7d0d068c489536bd895d7c1719a2ba29af6a62ef46c29753b7fa1c0e",
-      "sizeBytes": 148559,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/cherrymx-black-abs.zip",
+      "sha256": "c3db82ef4c0d232a973b6d6dc377e8bbeb7130f37c2baacc41887716896d715b",
+      "sizeBytes": 58552,
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/cherrymx-black-abs.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/cherrymx-black-abs/audio/keypress_default_1.ogg"
     },
     {
@@ -591,8 +591,8 @@
       "id": "dev.leantype.sounds.cherrymx-black-pbt",
       "name": "Cherry MX Black (PBT)",
       "summary": "Classic heavy linear Cherry MX Black switch on PBT keycaps.",
-      "versionCode": 1,
-      "versionName": "1.0.0",
+      "versionCode": 2,
+      "versionName": "1.1.0",
       "author": "Monkeytype (ported to LeanType)",
       "license": "GPL-3.0",
       "minAppVersionCode": 1,
@@ -606,9 +606,9 @@
         "pbt"
       ],
       "file": "cherrymx-black-pbt.zip",
-      "sha256": "0b8e91e047add799d39717757a498c49794965988472eecc39888899c42f9265",
-      "sizeBytes": 120281,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/cherrymx-black-pbt.zip",
+      "sha256": "6a6a8343ea9606c8353f57b3302146b72294a327ed1b200f40c97b8823958841",
+      "sizeBytes": 53381,
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/cherrymx-black-pbt.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/cherrymx-black-pbt/audio/keypress_default_1.ogg"
     },
     {
@@ -616,8 +616,8 @@
       "id": "dev.leantype.sounds.cherrymx-blue-abs",
       "name": "Cherry MX Blue (ABS)",
       "summary": "Iconic clicky tactile Cherry MX Blue switch on ABS keycaps.",
-      "versionCode": 1,
-      "versionName": "1.0.0",
+      "versionCode": 2,
+      "versionName": "1.1.0",
       "author": "Monkeytype (ported to LeanType)",
       "license": "GPL-3.0",
       "minAppVersionCode": 1,
@@ -632,9 +632,9 @@
         "abs"
       ],
       "file": "cherrymx-blue-abs.zip",
-      "sha256": "8b2cb37425f87dbcd92f181dc8dc3b0becca8103a90b0a416c988ed1ca622d2c",
-      "sizeBytes": 149271,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/cherrymx-blue-abs.zip",
+      "sha256": "535460df30c8e1d23bc31af28598ffe4dac33e1f4c9bf11e486a135d9ed45352",
+      "sizeBytes": 59779,
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/cherrymx-blue-abs.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/cherrymx-blue-abs/audio/keypress_default_1.ogg"
     },
     {
@@ -642,8 +642,8 @@
       "id": "dev.leantype.sounds.cherrymx-blue-pbt",
       "name": "Cherry MX Blue (PBT)",
       "summary": "Iconic clicky tactile Cherry MX Blue switch on PBT keycaps.",
-      "versionCode": 1,
-      "versionName": "1.0.0",
+      "versionCode": 2,
+      "versionName": "1.1.0",
       "author": "Monkeytype (ported to LeanType)",
       "license": "GPL-3.0",
       "minAppVersionCode": 1,
@@ -658,9 +658,9 @@
         "pbt"
       ],
       "file": "cherrymx-blue-pbt.zip",
-      "sha256": "17c40a8b5811e7c09a1b2ad195c93946444145ebba9f2e4b0fbbf0421577b708",
-      "sizeBytes": 152088,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/cherrymx-blue-pbt.zip",
+      "sha256": "eaba2e4d2862a47a2931844ecf58faff530c208495f5c3e580812bf1b6803f27",
+      "sizeBytes": 60611,
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/cherrymx-blue-pbt.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/cherrymx-blue-pbt/audio/keypress_default_1.ogg"
     },
     {
@@ -668,8 +668,8 @@
       "id": "dev.leantype.sounds.cherrymx-brown-pbt",
       "name": "Cherry MX Brown (PBT)",
       "summary": "Soft tactile bump Cherry MX Brown switch on PBT keycaps.",
-      "versionCode": 1,
-      "versionName": "1.0.0",
+      "versionCode": 2,
+      "versionName": "1.1.0",
       "author": "Monkeytype (ported to LeanType)",
       "license": "GPL-3.0",
       "minAppVersionCode": 1,
@@ -683,9 +683,9 @@
         "pbt"
       ],
       "file": "cherrymx-brown-pbt.zip",
-      "sha256": "11b1bdf9ef73dad4092575562201720bd73835babb3bb916ac77a744666938c3",
-      "sizeBytes": 144604,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/cherrymx-brown-pbt.zip",
+      "sha256": "3e2baf348ddaeabd26a1027596ab36ef8573df0914fdb969855c93831a841d7f",
+      "sizeBytes": 58283,
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/cherrymx-brown-pbt.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/cherrymx-brown-pbt/audio/keypress_default_1.ogg"
     },
     {
@@ -693,8 +693,8 @@
       "id": "dev.leantype.sounds.razer-green",
       "name": "Razer Green",
       "summary": "Crisp clicky tactile Razer Green switch sound.",
-      "versionCode": 1,
-      "versionName": "1.0.0",
+      "versionCode": 2,
+      "versionName": "1.1.0",
       "author": "Monkeytype (ported to LeanType)",
       "license": "GPL-3.0",
       "minAppVersionCode": 1,
@@ -707,9 +707,9 @@
         "razer"
       ],
       "file": "razer-green.zip",
-      "sha256": "be3d40d4ce5671acaea95e9c8d2aaa687f43dbb435b5a4218065790343aca751",
-      "sizeBytes": 188596,
-      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v1/razer-green.zip",
+      "sha256": "2d56fe449044e77ba145f1f0e50fd015bfb3e9ff57733ab3a4774da86e96a027",
+      "sizeBytes": 61302,
+      "downloadUrl": "https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/razer-green.zip",
       "previewUrl": "https://raw.githubusercontent.com/LeanBitLab/LeanType-SoundPacks/main/packs/razer-green/audio/keypress_default_1.ogg"
     }
   ]
