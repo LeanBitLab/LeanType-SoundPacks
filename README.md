@@ -9,36 +9,38 @@ Official sound packs repository and creator guide for [LeanType Keyboard](https:
 <!-- packs start -->
 | Pack | Description | License | Download |
 |---|---|---|---|
-| **Deep Thock** | Deep lubricated switch clack. | CC0-1.0 | [36 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/thock.zip) |
-| **Crisp Click** | High-pitched sharp click. | CC0-1.0 | [37 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/clicky.zip) |
-| **Tactile Pop** | Snappy tactile bump and pop. | CC0-1.0 | [37 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/tactile.zip) |
-| **Mechanical Click** | Retro mechanical spring click. | CC0-1.0 | [38 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/mechanical.zip) |
-| **Typewriter** | Vintage carriage and chime. | CC0-1.0 | [37 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/typewriter.zip) |
-| **Creamy Linear** | Soft dampened linear tap. | CC0-1.0 | [34 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/creamy.zip) |
-| **8-Bit Chiptune** | Retro square-wave arcade blips. | CC0-1.0 | [38 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/chiptune.zip) |
-| **Glass Marble** | Polished mineral tap. | CC0-1.0 | [36 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/glass.zip) |
-| **Bubble Pop** | Soft liquid droplet burst. | CC0-1.0 | [35 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/bubble.zip) |
-| **Woodblock** | Acoustic wooden mallet tap. | CC0-1.0 | [37 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/woodblock.zip) |
-| **Piano** | Warm harmonic key strike. | CC0-1.0 | [37 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/piano.zip) |
-| **Acoustic Pluck** | Plucked nylon string tone. | CC0-1.0 | [38 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/acoustic-pluck.zip) |
-| **Folk Drum** | High-tension rim and drum hit. | CC0-1.0 | [36 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/folk-drum.zip) |
-| **Resonant Drum** | Deep pitch-bending drum tap. | CC0-1.0 | [36 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/resonant-drum.zip) |
-| **Kalimba** | Plucked metal tines. | CC0-1.0 | [37 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/kalimba.zip) |
-| **Pizzicato** | Short finger-plucked string. | CC0-1.0 | [37 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/pizzicato.zip) |
-| **Soft Pudding (Synth)** | Procedurally recreated soft dampened tap from v4.1.8. | CC0-1.0 | [21 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/soft-pudding-synth.zip) |
-| **Muted Marshmallow** | Ultra-dead, heavy sub-bass thud. Extremely soft. | CC0-1.0 | [21 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/muted-marshmallow.zip) |
-| **Felted Thock** | Classic dampened enthusiast keyboard sound. | CC0-1.0 | [22 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/felted-thock.zip) |
-| **Membrane Squish** | Retro rubber dome office keyboard feel. | CC0-1.0 | [22 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/membrane-squish.zip) |
-| **Cork Tap** | Earthy, dry tap on soft wood or cork. | CC0-1.0 | [22 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/cork-tap.zip) |
-| **Velvet Whisper** | Airy, ASMR-style quiet tap with smooth release. | CC0-1.0 | [22 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/velvet-whisper.zip) |
-| **NK Creams** | Smooth, creamy linear switch sound from NK Creams. | GPL-3.0 | [32 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/nk-creams.zip) |
-| **Akko Lavenders** | Light, satisfying linear switch sound from Akko Lavenders. | GPL-3.0 | [53 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/akko-lavenders.zip) |
-| **Cherry MX Black (ABS)** | Classic heavy linear Cherry MX Black switch on ABS keycaps. | GPL-3.0 | [57 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/cherrymx-black-abs.zip) |
-| **Cherry MX Black (PBT)** | Classic heavy linear Cherry MX Black switch on PBT keycaps. | GPL-3.0 | [52 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/cherrymx-black-pbt.zip) |
-| **Cherry MX Blue (ABS)** | Iconic clicky tactile Cherry MX Blue switch on ABS keycaps. | GPL-3.0 | [58 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/cherrymx-blue-abs.zip) |
-| **Cherry MX Blue (PBT)** | Iconic clicky tactile Cherry MX Blue switch on PBT keycaps. | GPL-3.0 | [59 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/cherrymx-blue-pbt.zip) |
-| **Cherry MX Brown (PBT)** | Soft tactile bump Cherry MX Brown switch on PBT keycaps. | GPL-3.0 | [57 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/cherrymx-brown-pbt.zip) |
-| **Razer Green** | Crisp clicky tactile Razer Green switch sound. | GPL-3.0 | [60 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v2/razer-green.zip) |
+| **Deep Thock** | Deep lubricated switch clack. | CC0-1.0 | [36 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/thock.zip) |
+| **Crisp Click** | High-pitched sharp click. | CC0-1.0 | [37 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/clicky.zip) |
+| **Tactile Pop** | Snappy tactile bump and pop. | CC0-1.0 | [37 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/tactile.zip) |
+| **Mechanical Click** | Retro mechanical spring click. | CC0-1.0 | [38 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/mechanical.zip) |
+| **Typewriter** | Vintage carriage and chime. | CC0-1.0 | [37 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/typewriter.zip) |
+| **Creamy Linear** | Soft dampened linear tap. | CC0-1.0 | [34 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/creamy.zip) |
+| **8-Bit Chiptune** | Retro square-wave arcade blips. | CC0-1.0 | [38 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/chiptune.zip) |
+| **Glass Marble** | Polished mineral tap. | CC0-1.0 | [36 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/glass.zip) |
+| **Bubble Pop** | Soft liquid droplet burst. | CC0-1.0 | [35 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/bubble.zip) |
+| **Woodblock** | Acoustic wooden mallet tap. | CC0-1.0 | [37 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/woodblock.zip) |
+| **Piano** | Warm harmonic key strike. | CC0-1.0 | [37 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/piano.zip) |
+| **Acoustic Pluck** | Plucked nylon string tone. | CC0-1.0 | [38 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/acoustic-pluck.zip) |
+| **Folk Drum** | High-tension rim and drum hit. | CC0-1.0 | [36 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/folk-drum.zip) |
+| **Resonant Drum** | Deep pitch-bending drum tap. | CC0-1.0 | [36 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/resonant-drum.zip) |
+| **Kalimba** | Plucked metal tines. | CC0-1.0 | [37 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/kalimba.zip) |
+| **Pizzicato** | Short finger-plucked string. | CC0-1.0 | [37 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/pizzicato.zip) |
+| **Soft Pudding (Synth)** | Procedurally recreated soft dampened tap from v4.1.8. | CC0-1.0 | [21 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/soft-pudding-synth.zip) |
+| **Muted Marshmallow** | Ultra-dead, heavy sub-bass thud. Extremely soft. | CC0-1.0 | [21 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/muted-marshmallow.zip) |
+| **Felted Thock** | Classic dampened enthusiast keyboard sound. | CC0-1.0 | [22 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/felted-thock.zip) |
+| **Membrane Squish** | Retro rubber dome office keyboard feel. | CC0-1.0 | [22 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/membrane-squish.zip) |
+| **Cork Tap** | Earthy, dry tap on soft wood or cork. | CC0-1.0 | [22 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/cork-tap.zip) |
+| **Velvet Whisper** | Airy, ASMR-style quiet tap with smooth release. | CC0-1.0 | [22 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/velvet-whisper.zip) |
+| **NK Creams** | Smooth, creamy linear switch sound from NK Creams. | GPL-3.0 | [32 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/nk-creams.zip) |
+| **Akko Lavenders** | Light, satisfying linear switch sound from Akko Lavenders. | GPL-3.0 | [53 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/akko-lavenders.zip) |
+| **Cherry MX Black (ABS)** | Classic heavy linear Cherry MX Black switch on ABS keycaps. | GPL-3.0 | [57 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/cherrymx-black-abs.zip) |
+| **Cherry MX Black (PBT)** | Classic heavy linear Cherry MX Black switch on PBT keycaps. | GPL-3.0 | [52 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/cherrymx-black-pbt.zip) |
+| **Cherry MX Blue (ABS)** | Iconic clicky tactile Cherry MX Blue switch on ABS keycaps. | GPL-3.0 | [58 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/cherrymx-blue-abs.zip) |
+| **Cherry MX Blue (PBT)** | Iconic clicky tactile Cherry MX Blue switch on PBT keycaps. | GPL-3.0 | [59 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/cherrymx-blue-pbt.zip) |
+| **Cherry MX Brown (PBT)** | Soft tactile bump Cherry MX Brown switch on PBT keycaps. | GPL-3.0 | [57 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/cherrymx-brown-pbt.zip) |
+| **Razer Green** | Crisp clicky tactile Razer Green switch sound. | GPL-3.0 | [60 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/razer-green.zip) |
+| **IBM Model M** | Loud buckling spring click of the classic IBM keyboard. | GPL-2.0 | [66 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/model-m.zip) |
+| **Office Keyboard** | Soft rubber dome press of a Cherry KC 1000 office keyboard. | CC0-1.0 | [34 KB](https://github.com/LeanBitLab/LeanType-SoundPacks/releases/download/v3/office-keyboard.zip) |
 <!-- packs end -->
 
 ---
