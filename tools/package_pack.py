@@ -31,6 +31,22 @@ def should_skip(path: Path, root: Path) -> bool:
     return False
 
 
+def write_zip(src_dir: Path, out_zip: Path) -> None:
+    # fixed dates and no compression (the audio is compressed already): the same files always give the same zip
+    with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_STORED) as zip_file:
+        for path in sorted(src_dir.rglob("*")):
+            if not path.is_file():
+                continue
+            if should_skip(path, src_dir):
+                continue
+            relative = path.relative_to(src_dir).as_posix()
+            zip_file.writestr(zipfile.ZipInfo(relative), path.read_bytes())
+
+    if out_zip.stat().st_size > MAX_ZIP_BYTES:
+        out_zip.unlink()
+        fail(f"Zip is too large. Maximum is {MAX_ZIP_BYTES // 1024 // 1024} MB.")
+
+
 def package_pack(
     src_dir: Path,
     out_zip: Path,
@@ -42,18 +58,7 @@ def package_pack(
     manifest = validate_dir(src_dir)
     out_zip.parent.mkdir(parents=True, exist_ok=True)
 
-    with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as zip_file:
-        for path in sorted(src_dir.rglob("*")):
-            if not path.is_file():
-                continue
-            if should_skip(path, src_dir):
-                continue
-            relative = path.relative_to(src_dir).as_posix()
-            zip_file.write(path, relative)
-
-    if out_zip.stat().st_size > MAX_ZIP_BYTES:
-        out_zip.unlink()
-        fail(f"Zip is too large. Maximum is {MAX_ZIP_BYTES // 1024 // 1024} MB.")
+    write_zip(src_dir, out_zip)
 
     checksum = sha256_file(out_zip)
     meta = {

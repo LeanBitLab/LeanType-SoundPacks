@@ -1,0 +1,47 @@
+name: Build packs
+# Checks every pack. On main it also makes a draft release if a pack is new or has a new version.
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ['packs/**', 'tools/**', '.github/workflows/build.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.build.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: build
+        run: python3 tools/make_release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: release
+          retention-days: 5
+
+  release:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.build.outputs.tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: release
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: release
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "::error::$TAG already exists (an unpublished draft?). Publish or delete it first, then run this again."; exit 1; fi
+          gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "LeanType Sound Packs $TAG" --notes-file release/notes.md release/*.zip release/index.json
