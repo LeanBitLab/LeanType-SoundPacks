@@ -19,6 +19,8 @@ from validate_pack import ValidationError, fail, validate_dir
 REPO = "LeanBitLab/LeanType-SoundPacks"
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "release"
+# free licenses that let us share the sounds (SPDX names)
+LICENSES = ("CC0-1.0", "CC-BY-3.0", "CC-BY-4.0", "CC-BY-SA-4.0", "MIT", "Apache-2.0", "GPL-2.0", "GPL-3.0")
 
 
 def build(old: dict, packs_dir: Path, out: Path) -> tuple[dict, str]:
@@ -32,6 +34,8 @@ def build(old: dict, packs_dir: Path, out: Path) -> tuple[dict, str]:
         if not re.fullmatch(r"[A-Za-z0-9._-]+", pack_dir.name):  # the name goes into links
             fail(f"packs/{pack_dir.name}: use only letters, digits, '.', '_' and '-' in the folder name.")
         manifest = validate_dir(pack_dir.resolve())
+        if manifest.get("license") not in LICENSES:
+            fail(f"packs/{pack_dir.name}: license must be one of {', '.join(LICENSES)}.")
         zip_path = out / f"{pack_dir.name}.zip"
         write_zip(pack_dir.resolve(), zip_path)
 
@@ -68,8 +72,8 @@ def build(old: dict, packs_dir: Path, out: Path) -> tuple[dict, str]:
         return index, ""
     return index, "\n".join([
         f"## Updated in v{number}", "", *changes, "", "## All sound packs", "",
-        "LeanType downloads these from **Settings → Plugins → Keypress Audio & Sound Packs**. "
-        "To install one by hand, download its zip and pick it with **Import .zip**.", "",
+        "LeanType downloads these from **Settings → Plugins → Keypress Audio**. "
+        "To install one by hand, download its zip and pick it with **Import**.", "",
         table(index), "",
     ])
 
