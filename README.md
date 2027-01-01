@@ -47,32 +47,40 @@ Official sound packs repository and creator guide for [LeanType Keyboard](https:
 
 ## 🛠️ User Guide: How to Create Your Own Custom Sound Pack
 
-Creating and importing your own custom sound pack into LeanType is fast and simple.
+### Method 1: One Command
 
-### Method 1: Create a Full Sound Pack (.zip)
-
-#### 1. Copy the Starter Template
-Copy the template folder `templates/starter-pack` to a new folder:
+Put your sounds in a folder or `.zip` and run:
 ```bash
-cp -r templates/starter-pack packs/my_sound_pack
+pip install numpy scipy soundfile
+python tools/new_pack.py my-sounds/
 ```
 
-#### 2. Add Your Audio Files
-Place short `.ogg` or `.wav` audio files in `packs/my_sound_pack/audio/`:
-```text
-packs/my_sound_pack/
-  ├── pack.json
-  ├── license.txt
-  └── audio/
-      ├── keypress_default_1.ogg
-      ├── keypress_default_2.ogg
-      ├── space.ogg
-      ├── delete.ogg
-      └── return.ogg
+It asks for the name, author, license and source, then makes the finished pack in `packs/`. It converts the sounds, cuts the silence, adjusts the volume and writes `pack.json` and `license.txt`.
+
+The file names decide which key a sound is for:
+
+| File name contains | Key |
+|---|---|
+| `space` | Space |
+| `backspace` or `delete` | Backspace |
+| `enter` or `return` | Enter |
+| `shift` or `caps` | Shift |
+| `symbol` | Symbol / 123 key |
+| anything else | Letters and numbers, and every key without its own sound |
+
+- Several files for one key are played at random, up to 16.
+- Files named `release` or `up` are left out: LeanType plays one sound per key press.
+- Supported: `.wav`, `.mp3`, `.ogg`, `.opus` and `.flac`.
+- `--max-ms 150` cuts longer sounds.
+
+To try it on your phone, make a `.zip` and [import it](#-how-to-import-into-leantype-on-your-device):
+```bash
+python tools/package_pack.py packs/my-pack build/my-pack.zip
 ```
 
-#### 3. Edit `pack.json`
-Open `pack.json` and configure your metadata and sound events:
+<details>
+<summary>Edit <code>pack.json</code> by hand</summary>
+
 ```json
 {
   "schemaVersion": 1,
@@ -113,12 +121,14 @@ Open `pack.json` and configure your metadata and sound events:
 }
 ```
 
-#### 4. Supported Playback Modes
+**Playback modes**
+
 - `"single"`: Plays the first audio file.
 - `"random"`: Picks randomly among the listed audio files for natural variation.
 - `"cycle"`: Plays the listed audio files in round-robin order.
 
-#### 5. Supported Key Events & Fallbacks
+**Key events**
+
 - `keypress.default`: Used for standard letters and numbers.
 - `keypress.space`: Spacebar key (falls back to `keypress.default` if omitted).
 - `keypress.delete`: Backspace key (falls back to `keypress.default` if omitted).
@@ -126,12 +136,9 @@ Open `pack.json` and configure your metadata and sound events:
 - `keypress.shift`: Shift / Caps Lock key (falls back to `keypress.default` if omitted).
 - `keypress.symbol`: Symbol / 123 switch key (falls back to `keypress.default` if omitted).
 
-#### 6. Validate & Package
-Validate your pack structure and create the `.zip`:
-```bash
-python tools/validate_pack.py packs/my_sound_pack
-python tools/package_pack.py packs/my_sound_pack dist/my_sound_pack.zip
-```
+Check it with `python tools/validate_pack.py packs/my-pack`.
+
+</details>
 
 ---
 
@@ -139,10 +146,7 @@ python tools/package_pack.py packs/my_sound_pack dist/my_sound_pack.zip
 
 If you only have a single `.ogg`, `.wav`, or `.mp3` audio clip (like a single click or pop):
 1. Transfer the audio file to your phone.
-2. In LeanType:
-   - Open **Settings** → **Plugins & Capabilities** → **Keypress Audio & Sound Packs**.
-   - Tap **Sound Style** → **Import .zip**.
-   - Select your `.ogg`, `.wav`, or `.mp3` file.
+2. In LeanType, open **Settings** → **Plugins** → **Keypress Audio** → **Keypress sound style**, tap **Import** and pick the file.
 3. LeanType will automatically package it as a custom profile with instant playback!
 
 ---
@@ -193,7 +197,7 @@ PackSpec(
 )
 ```
 
-Generate the pack into `packs/my-custom-sound`, then make its `.zip` (step 6 above):
+Generate the pack into `packs/my-custom-sound`, then make its `.zip` (see Method 1):
 ```bash
 python tools/generate_all_soundpacks.py my-custom-sound
 ```
@@ -202,11 +206,17 @@ python tools/generate_all_soundpacks.py my-custom-sound
 
 ## 📦 Add or Update a Pack in This Repository
 
-1. Put the pack in `packs/<name>/`. For a change to an existing pack, raise `versionCode` and `versionName` in its `pack.json`.
-2. Check it: `python tools/make_release.py`
-3. Open a pull request with only the `packs/<name>/` folder, no zip. Say where the sounds come from and under which license.
+**Without Git or Python:** [fill in this form](https://github.com/LeanBitLab/LeanType-SoundPacks/issues/new?template=sound-pack.yml) and drop in a `.zip` with your sounds. We do the rest.
 
-Merging builds a draft [release](https://github.com/LeanBitLab/LeanType-SoundPacks/releases) with all packs. Publishing it updates the index that LeanType reads and the table above.
+**With a pull request:**
+1. Run `python tools/new_pack.py my-sounds/` (see [Method 1](#method-1-one-command)).
+2. Commit the new `packs/<name>/` folder and open a pull request. Nothing else is needed: the `.zip`, the index and the table above are made automatically.
+
+To change a pack, edit its folder and raise `versionCode` and `versionName` in its `pack.json`.
+
+**License:** we can only share sounds you made yourself or that have a free license (CC0, CC BY, CC BY-SA, MIT, Apache-2.0 or GPL). Sounds taken from iOS, Samsung, Pixel or a game are not free, but you can still import them for your own use.
+
+Every pull request is checked, and its check has all packs as a download to try on a phone. After merging, the pack goes into the next [release](https://github.com/LeanBitLab/LeanType-SoundPacks/releases) and shows up in LeanType.
 
 The zips in `dist/` are frozen: older LeanType versions link to them, so don't change or remove them.
 
@@ -214,16 +224,15 @@ The zips in `dist/` are frozen: older LeanType versions link to them, so don't c
 
 ## 📲 How to Import into LeanType on Your Device
 
-1. Transfer your `.zip` (or `.ogg` / `.wav` / `.mp3`) file to your phone (via USB, Downloads, Telegram, Google Drive, etc.).
-2. Open **LeanType Settings**.
-3. Go to **Plugins & Capabilities** → **Keypress Audio & Sound Packs**.
-4. Tap **Sound Style** → **Import .zip**.
-5. Select your `.zip` or audio file using the system file picker.
-6. LeanType will validate, install, activate, and preview your sound pack immediately!
+1. Copy the `.zip` (or a single `.ogg`, `.wav` or `.mp3`) to your phone.
+2. In LeanType, open **Settings** → **Plugins** → **Keypress Audio** and turn on **Sound on keypress**.
+3. Tap **Keypress sound style** → **Import** and pick the file. LeanType installs it, selects it and plays a preview.
 
 ---
 
 ## 🎧 Audio Guidelines & Recommendations
+
+`tools/new_pack.py` takes care of these. For packs made by hand:
 
 - **Format**: OGG Vorbis / Opus or WAV (Mono, 44.1 kHz or 48 kHz).
 - **Duration**: 20 ms to 150 ms (keep them short for ultra-low latency).

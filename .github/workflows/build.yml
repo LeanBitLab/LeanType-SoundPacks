@@ -25,6 +25,14 @@ jobs:
           path: release
           retention-days: 5
 
+  tools:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy scipy soundfile
+      - run: python3 -m unittest discover tools -b
+
   release:
     needs: build
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.build.outputs.tag != ''

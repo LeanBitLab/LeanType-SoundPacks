@@ -1,0 +1,39 @@
+name: Share a sound pack
+description: Send your key sounds, we turn them into a pack. No Git or Python needed.
+title: "Sound pack: "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name of the pack
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Who made the sounds?
+      description: This name is shown in LeanType.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where do the sounds come from?
+      description: A link, or for example "own recording of my Keychron K2". Sounds taken from iOS, Samsung, Pixel or a game cannot be shared here.
+    validations:
+      required: true
+  - type: dropdown
+    id: license
+    attributes:
+      label: License
+      description: For your own recordings, CC0-1.0 means that everybody may use them freely. Otherwise pick the license named at the source.
+      options: [CC0-1.0, CC-BY-3.0, CC-BY-4.0, CC-BY-SA-4.0, MIT, Apache-2.0, GPL-2.0, GPL-3.0, I am not sure]
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Sounds
+      description: Drop a .zip with the sounds here (.wav, .mp3, .ogg, .opus or .flac). Name the files after their key (space, backspace, enter, shift, symbol), all others are used for normal keys. We trim them and adjust the volume.
+    validations:
+      required: true
