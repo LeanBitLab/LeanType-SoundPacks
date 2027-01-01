@@ -1,0 +1,9 @@
+The sounds in this pack are key press recordings of an IBM Model M keyboard from
+the bucklespring project, trimmed and made louder for phones.
+
+Copyright 2016 Ico Doornekamp
+Source project: bucklespring (https://github.com/zevv/bucklespring)
+Source license: GNU General Public License v2.0 (GPL-2.0)
+                https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+These audio files are redistributed under the terms of the GPL-2.0 license.

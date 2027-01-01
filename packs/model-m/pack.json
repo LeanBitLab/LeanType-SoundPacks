@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "dev.leantype.sounds.model-m",
+  "name": "IBM Model M",
+  "summary": "Loud buckling spring click of the classic IBM keyboard.",
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "author": "Ico Doornekamp (ported to LeanType)",
+  "license": "GPL-2.0",
+  "minAppVersionCode": 1,
+  "defaultMasterVolume": 0.85,
+  "preview": "audio/keypress_default_1.ogg",
+  "tags": [
+    "mechanical",
+    "clicky",
+    "buckling-spring",
+    "ibm"
+  ],
+  "sounds": {
+    "keypress.default": {
+      "files": [
+        "audio/keypress_default_1.ogg",
+        "audio/keypress_default_2.ogg",
+        "audio/keypress_default_3.ogg",
+        "audio/keypress_default_4.ogg",
+        "audio/keypress_default_5.ogg",
+        "audio/keypress_default_6.ogg",
+        "audio/keypress_default_7.ogg",
+        "audio/keypress_default_8.ogg"
+      ],
+      "mode": "random",
+      "volume": 1.0
+    },
+    "keypress.space": {
+      "files": [
+        "audio/space.ogg"
+      ],
+      "mode": "single",
+      "volume": 1.0
+    },
+    "keypress.delete": {
+      "files": [
+        "audio/delete.ogg"
+      ],
+      "mode": "single",
+      "volume": 1.0
+    },
+    "keypress.return": {
+      "files": [
+        "audio/return.ogg"
+      ],
+      "mode": "single",
+      "volume": 1.0
+    },
+    "keypress.shift": {
+      "files": [
+        "audio/shift.ogg"
+      ],
+      "mode": "single",
+      "volume": 1.0
+    },
+    "keypress.symbol": {
+      "files": [
+        "audio/symbol.ogg"
+      ],
+      "mode": "single",
+      "volume": 1.0
+    }
+  }
+}
